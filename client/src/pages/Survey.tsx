@@ -501,8 +501,6 @@ export default function Survey() {
         <ProgressBar
           currentStep={currentQuestion + 1}
           totalSteps={QUESTIONS.length}
-          completedTime={elapsedTime}
-          totalTime={TOTAL_TIME}
           themeColors={{
             from: themeConfig.gradientFrom,
             via: themeConfig.gradientVia,

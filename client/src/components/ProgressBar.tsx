@@ -1,11 +1,9 @@
 import { motion } from 'framer-motion';
-import { Clock, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 
 interface ProgressBarProps {
   currentStep: number;
   totalSteps: number;
-  completedTime: number;
-  totalTime: number;
   themeColors: {
     from: string;
     via: string;
@@ -18,19 +16,9 @@ interface ProgressBarProps {
 export default function ProgressBar({ 
   currentStep, 
   totalSteps, 
-  completedTime, 
-  totalTime, 
   themeColors 
 }: ProgressBarProps) {
   const progress = (currentStep / totalSteps) * 100;
-  const remainingTime = Math.max(0, totalTime - completedTime);
-
-  const formatTime = (seconds: number) => {
-    if (seconds < 60) return `${seconds} שניות`;
-    const minutes = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return secs > 0 ? `${minutes}:${secs.toString().padStart(2, '0')} דקות` : `${minutes} דקות`;
-  };
 
   return (
     <motion.div
@@ -40,7 +28,7 @@ export default function ProgressBar({
     >
       <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 shadow-2xl">
         {/* Header */}
-        <div className="flex justify-between items-center mb-4">
+        <div className="flex justify-center items-center mb-4">
           <div className="flex items-center gap-3">
             <motion.div
               animate={{ rotate: 360 }}
@@ -55,19 +43,6 @@ export default function ProgressBar({
               <p className="text-white/70 text-sm" data-testid="progress-percentage">{Math.round(progress)}% הושלם</p>
             </div>
           </div>
-
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", bounce: 0.5 }}
-            className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full"
-            data-testid="progress-time-remaining"
-          >
-            <Clock className="w-4 h-4 text-white" />
-            <span className="text-white text-sm font-medium">
-              נותרו {formatTime(remainingTime)}
-            </span>
-          </motion.div>
         </div>
 
         {/* Progress Bar */}
