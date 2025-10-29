@@ -6,7 +6,7 @@ import {
   Bot, Sprout, Smartphone, Zap,
   Megaphone, FileText, DollarSign, Settings, Palette as PaletteIcon, BarChart3, Clock,
   HelpCircle, Star, CheckCircle, Trophy, Shield, Users, Heart, Mail,
-  Calendar
+  Calendar, User
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -91,12 +91,24 @@ const ICON_MAP: Record<string, LucideIcon> = {
   'users': Users,
   'mail': Mail,
   'sparkles': Sparkles,
-  'calendar': Calendar
+  'calendar': Calendar,
+  'user': User
 };
 
 const QUESTIONS: Question[] = [
   {
     id: 1,
+    name: 'contact',
+    title: 'בואו נתחיל! מה הפרטים שלך?',
+    subtitle: 'נשמח להכיר ולשלוח לך את כל החומרים הבלעדיים',
+    icon: 'user',
+    type: 'contact',
+    required: true,
+    estimatedTime: 15,
+    placeholder: 'פרטי קשר'
+  },
+  {
+    id: 2,
     name: 'occupation',
     title: 'מה תחום העיסוק שלך?',
     subtitle: 'בחר את התחום הקרוב ביותר לעסק שלך',
@@ -116,7 +128,7 @@ const QUESTIONS: Question[] = [
     otherPlaceholder: 'תחום אחר...'
   },
   {
-    id: 2,
+    id: 3,
     name: 'ai_usage',
     title: 'מה רמת השימוש שלך ב-AI כיום?',
     subtitle: 'עזור לנו להבין את נקודת המוצא שלך',
@@ -132,7 +144,7 @@ const QUESTIONS: Question[] = [
     ]
   },
   {
-    id: 3,
+    id: 4,
     name: 'improvement_areas',
     title: 'באילו תחומים תרצה לשפר את העסק שלך עם AI?',
     subtitle: 'ניתן לבחור מספר תחומים',
@@ -153,7 +165,7 @@ const QUESTIONS: Question[] = [
     otherPlaceholder: 'תחום אחר...'
   },
   {
-    id: 4,
+    id: 5,
     name: 'main_problem',
     title: 'מה האתגר הגדול ביותר שלך כיום?',
     subtitle: 'שתף אותנו בפירוט - ככל שתהיה יותר ספציפי, נוכל לעזור לך יותר',
@@ -165,7 +177,7 @@ const QUESTIONS: Question[] = [
     minLength: 20
   },
   {
-    id: 5,
+    id: 6,
     name: 'important_factor',
     title: 'מה הכי חשוב לך בקורס AI?',
     subtitle: 'בחר את הגורם המשמעותי ביותר עבורך',
@@ -182,7 +194,7 @@ const QUESTIONS: Question[] = [
     ]
   },
   {
-    id: 6,
+    id: 7,
     name: 'conversion_factor',
     title: 'מה יגרום לך להצטרף לקורס?',
     subtitle: 'עזור לנו להבין מה יכריע את ההחלטה שלך',
@@ -197,31 +209,6 @@ const QUESTIONS: Question[] = [
       { value: 'price', label: 'מחיר משתלם', icon: 'dollar-sign' },
       { value: 'support', label: 'תמיכה אישית', icon: 'users' }
     ]
-  },
-  {
-    id: 7,
-    name: 'contact_interest',
-    title: 'האם תרצה לקבל מידע נוסף על הקורס?',
-    subtitle: 'נשלח לך חומרים בלעדיים ומתנה מיוחדת',
-    icon: 'sparkles',
-    type: 'radio',
-    required: true,
-    estimatedTime: 5,
-    options: [
-      { value: 'yes', label: 'כן, אשמח לקבל מידע', icon: 'check-circle' },
-      { value: 'no', label: 'לא, תודה', icon: 'help-circle' }
-    ]
-  },
-  {
-    id: 8,
-    name: 'contact',
-    title: 'פרטי יצירת קשר',
-    subtitle: 'נשלח לך את כל החומרים הבלעדיים ישירות',
-    icon: 'mail',
-    type: 'contact',
-    required: false,
-    estimatedTime: 20,
-    placeholder: 'דוא"ל או טלפון'
   }
 ];
 
@@ -265,15 +252,19 @@ export default function Survey() {
           });
           return false;
         }
+      } else if (question.type === 'contact') {
+        if (!responses.full_name || !responses.phone || !responses.email) {
+          setErrors({ ...errors, [question.name]: 'יש למלא את כל פרטי הקשר (שם, טלפון ואימייל)' });
+          return false;
+        }
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(responses.email)) {
+          setErrors({ ...errors, [question.name]: 'יש להזין כתובת אימייל תקינה' });
+          return false;
+        }
       } else if (!value) {
         setErrors({ ...errors, [question.name]: 'שדה חובה' });
-        return false;
-      }
-    }
-
-    if (question.name === 'contact' && responses.contact_interest === 'yes') {
-      if (!responses.full_name || !responses.contact) {
-        setErrors({ ...errors, [question.name]: 'יש למלא שם ופרטי קשר' });
         return false;
       }
     }
@@ -720,13 +711,24 @@ export default function Survey() {
                       />
                     </div>
                     <div>
-                      <Label className="text-white text-lg mb-2 block">דוא"ל או טלפון</Label>
+                      <Label className="text-white text-lg mb-2 block">מספר טלפון</Label>
                       <Input
-                        data-testid="input-contact"
-                        type="text"
-                        placeholder={question.placeholder}
-                        value={responses[question.name] || ''}
-                        onChange={(e) => handleResponseChange(question.name, e.target.value)}
+                        data-testid="input-phone"
+                        type="tel"
+                        placeholder="05X-XXXXXXX"
+                        value={responses.phone || ''}
+                        onChange={(e) => handleResponseChange('phone', e.target.value)}
+                        className="bg-white/10 border-white/30 text-white placeholder:text-white/50 text-lg p-5 rounded-2xl backdrop-blur-sm"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-white text-lg mb-2 block">כתובת אימייל</Label>
+                      <Input
+                        data-testid="input-email"
+                        type="email"
+                        placeholder="example@email.com"
+                        value={responses.email || ''}
+                        onChange={(e) => handleResponseChange('email', e.target.value)}
                         className="bg-white/10 border-white/30 text-white placeholder:text-white/50 text-lg p-5 rounded-2xl backdrop-blur-sm"
                       />
                     </div>
