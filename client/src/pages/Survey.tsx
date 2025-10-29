@@ -363,6 +363,7 @@ export default function Survey() {
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: "spring", bounce: 0.5, duration: 1 }}
           className="bg-white/10 backdrop-blur-2xl rounded-3xl p-12 max-w-2xl w-full border border-white/30 shadow-2xl text-center"
+          data-testid="success-screen"
         >
           <motion.div
             animate={{ 
@@ -375,34 +376,35 @@ export default function Survey() {
               ease: "easeInOut"
             }}
             className="flex justify-center mb-6"
+            data-testid="success-trophy-icon"
           >
             <Trophy className="w-24 h-24 text-white" />
           </motion.div>
 
-          <h1 className="text-5xl font-black text-white mb-4">
+          <h1 className="text-5xl font-black text-white mb-4" data-testid="success-title">
             תודה רבה!
           </h1>
 
-          <p className="text-2xl text-white/90 mb-8">
+          <p className="text-2xl text-white/90 mb-8" data-testid="success-message">
             סיימת את השאלון בהצלחה
           </p>
 
-          <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 mb-8">
+          <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 mb-8" data-testid="success-stats">
             <div className="grid grid-cols-2 gap-4 text-white">
               <div>
                 <p className="text-white/70 text-sm mb-1">זמן השלמה</p>
-                <p className="text-3xl font-bold">
+                <p className="text-3xl font-bold" data-testid="success-completion-time">
                   {Math.floor(elapsedTime / 60)}:{(elapsedTime % 60).toString().padStart(2, '0')}
                 </p>
               </div>
               <div>
                 <p className="text-white/70 text-sm mb-1">שאלות שהושלמו</p>
-                <p className="text-3xl font-bold">8/8</p>
+                <p className="text-3xl font-bold" data-testid="success-questions-completed">8/8</p>
               </div>
             </div>
           </div>
 
-          <p className="text-white/80 text-lg mb-6">
+          <p className="text-white/80 text-lg mb-6" data-testid="success-follow-up-message">
             נשלח אליך את כל החומרים הבלעדיים בקרוב!
           </p>
 
@@ -410,6 +412,7 @@ export default function Survey() {
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 1.5, repeat: Infinity }}
             className="flex justify-center"
+            data-testid="success-sparkles-icon"
           >
             <Sparkles className="w-16 h-16 text-white" />
           </motion.div>
@@ -483,13 +486,14 @@ export default function Survey() {
               ease: "easeInOut"
             }}
             className="flex justify-center mb-4"
+            data-testid="header-bot-icon"
           >
             <Bot className="w-20 h-20 text-white" />
           </motion.div>
-          <h1 className="text-5xl md:text-6xl font-black text-white mb-3">
+          <h1 className="text-5xl md:text-6xl font-black text-white mb-3" data-testid="header-title">
             שאלון AI לבעלי עסקים
           </h1>
-          <p className="text-xl text-white/80">
+          <p className="text-xl text-white/80" data-testid="header-subtitle">
             עזור לנו להכיר אותך ונעזור לך להצליח עם AI
           </p>
         </motion.div>
@@ -542,16 +546,17 @@ export default function Survey() {
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", bounce: 0.6 }}
                   className="flex justify-center mb-4"
+                  data-testid={`question-${question.id}-icon`}
                 >
                   <div className={`p-6 rounded-3xl bg-gradient-to-br ${themeConfig.accent} ${themeConfig.glow}`}>
                     <QuestionIcon className="w-16 h-16 text-white" />
                   </div>
                 </motion.div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-3" data-testid={`question-${question.id}-title`}>
                   {question.title}
                 </h2>
                 {question.subtitle && (
-                  <p className="text-lg text-white/70">
+                  <p className="text-lg text-white/70" data-testid={`question-${question.id}-subtitle`}>
                     {question.subtitle}
                   </p>
                 )}
