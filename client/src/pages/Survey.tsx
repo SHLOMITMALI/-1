@@ -460,7 +460,6 @@ export default function Survey() {
   }
 
   const question = QUESTIONS[currentQuestion];
-  const shouldShowQuestion = !(currentQuestion === 7 && responses.contact_interest === 'no');
   const QuestionIcon = ICON_MAP[question.icon];
 
   return (
@@ -548,8 +547,7 @@ export default function Survey() {
           }}
         />
 
-        {shouldShowQuestion && (
-          <AnimatePresence mode="wait" custom={direction}>
+        <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={currentQuestion}
               custom={direction}
@@ -837,7 +835,6 @@ export default function Survey() {
               </motion.div>
             </motion.div>
           </AnimatePresence>
-        )}
       </div>
     </div>
   );
