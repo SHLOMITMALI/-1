@@ -390,10 +390,57 @@ export default function Survey() {
               </div>
               <div>
                 <p className="text-white/70 text-sm mb-1">שאלות שהושלמו</p>
-                <p className="text-3xl font-bold" data-testid="success-questions-completed">8/8</p>
+                <p className="text-3xl font-bold" data-testid="success-questions-completed">7/7</p>
               </div>
             </div>
           </div>
+
+          {/* Coupon Code Section */}
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="bg-gradient-to-r from-yellow-400/20 via-orange-400/20 to-yellow-400/20 backdrop-blur-sm rounded-2xl p-6 mb-8 border-2 border-yellow-400/50 shadow-lg shadow-yellow-400/30"
+            data-testid="success-coupon-section"
+          >
+            <div className="flex justify-center mb-3">
+              <motion.div
+                animate={{ rotate: [0, 10, -10, 0] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                <Sparkles className="w-8 h-8 text-yellow-300" />
+              </motion.div>
+            </div>
+            
+            <h3 className="text-white text-xl font-bold mb-2">🎁 מתנה בשבילך!</h3>
+            <p className="text-white/90 text-base mb-4">
+              קוד קופון להנחה של 100₪ לקורס<br />
+              <span className="font-bold">בינה מלאכותית מתקדמת לעסקים</span><br />
+              <span className="text-sm">של משה דויטש</span>
+            </p>
+            
+            <div className="bg-white/30 backdrop-blur-md rounded-xl p-4 border-2 border-white/50">
+              <p className="text-white/70 text-xs mb-1">קוד הקופון שלך:</p>
+              <motion.p
+                animate={{ 
+                  scale: [1, 1.05, 1],
+                }}
+                transition={{ 
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+                className="text-white text-3xl font-black tracking-widest"
+                data-testid="success-coupon-code"
+              >
+                moishiai222
+              </motion.p>
+            </div>
+            
+            <p className="text-white/80 text-sm mt-3">
+              💌 הקוד נשלח גם למייל שלך
+            </p>
+          </motion.div>
 
           <p className="text-white/80 text-lg mb-6" data-testid="success-follow-up-message">
             נשלח אליך את כל החומרים הבלעדיים בקרוב!
