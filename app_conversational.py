@@ -55,11 +55,13 @@ st.markdown("### Your intelligent companion - knows your documents and loves to 
 def load_models():
     DB_FAISS_PATH = "vectorstore/db_faiss"
 
-    device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    # המרת המחרוזת למזהה מספרי ש-Pipeline אוהב
+    device_id = 0 if torch.cuda.is_available() else -1
+    device_name = "cuda" if torch.cuda.is_available() else "cpu"
 
     embeddings = HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2",
-        model_kwargs={'device': device}
+        model_kwargs={'device': device_name}
     )
 
     # טעינת הזיכרון (אם קיים)
@@ -73,11 +75,11 @@ def load_models():
     pipe = pipeline(
         "text-generation",
         model="TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-        torch_dtype=torch.float16 if device == 'cuda' else torch.float32,
-        device=device
+        torch_dtype=torch.float16 if device_name == 'cuda' else torch.float32,
+        device=device_id  # שינוי: שימוש במספר (0) במקום במחרוזת
     )
 
-    return db, pipe, has_docs, device
+    return db, pipe, has_docs, device_name
 
 with st.spinner("🌟 Initializing AI brain..."):
     db, pipe, has_docs, device = load_models()
